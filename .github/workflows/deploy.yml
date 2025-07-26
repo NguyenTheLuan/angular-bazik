@@ -32,7 +32,7 @@ jobs:
             - name: Deploy to GitHub Pages
               uses: peaceiris/actions-gh-pages@v3
               with:
-                  github_token: ${{ secrets.GITHUB_TOKEN }}
+                  github_token: ${{ secrets.GH_TOKEN }}
                   publish_dir: ./dist/ng-demo # Match your build output directory
                   enable_jekyll: false # Disable Jekyll processing
                   keep_files: true # Preserve existing files in gh-pages
