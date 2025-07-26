@@ -1,0 +1,15 @@
+# Ignore artifacts:
+build
+dist
+coverage
+node_modules
+
+# Ignore lockfiles
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Ignore other common non-source folders
+*.log
+*.min.js
+*.bundle.js
