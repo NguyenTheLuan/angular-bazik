@@ -26,6 +26,12 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
+            # Configure Git identity
+            - name: Configure Git
+              run: |
+                  git config --global user.name "Nguyen The Luan"
+                  git config --global user.email "nguyentheluan.it@gmail.com"
+
             - name: Build and deploy
               env:
                   GH_TOKEN: ${{ secrets.GH_TOKEN }} # 👈 Use PAT here

@@ -74,7 +74,9 @@
         "deploy": {
             "builder": "angular-cli-ghpages:deploy",
             "options": {
-              "baseHref": "/angular-bazik/"
+              "baseHref": "/angular-bazik/",
+              "name": "Nguyen The Luan",
+              "email": "nguyentheluan.it@gmail.com"
             }
         }
       }
