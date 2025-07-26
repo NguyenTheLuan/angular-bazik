@@ -1,14 +1,17 @@
-name: Pre-check Deploy Website via PR
+name: Deploy Preview
 
-on:
-    pull_request:
+on: pull_request
 
 jobs:
     preview:
         runs-on: ubuntu-latest
+        permissions:
+            contents: write # 👈 Required for gh-pages push
         steps:
             - name: Checkout code
-              uses: actions/checkout@v3
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0 # 👈 Required for gh-pages history
 
             - name: Setup Node
               uses: actions/setup-node@v3
@@ -18,11 +21,7 @@ jobs:
             - name: Install dependencies
               run: npm ci
 
-            - name: Build app (deploy mode)
+            - name: Build and deploy
+              env:
+                  GH_TOKEN: ${{ secrets.GH_TOKEN }} # 👈 Use PAT here
               run: npm run deploy
-
-            - name: Upload build artifact
-              uses: actions/upload-artifact@v4
-              with:
-                  name: preview-build
-                  path: dist/
