@@ -1,0 +1,17 @@
+<div [class]="cardClasses">
+    <div class="card-header" *ngIf="title || subtitle">
+        <div class="header-content">
+            <h2 class="card-title" *ngIf="title">{{ title }}</h2>
+            <p class="card-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+        </div>
+        <div class="header-actions">
+            <ng-content select="[slot=header-action]"></ng-content>
+        </div>
+    </div>
+    <div class="card-content">
+        <ng-content></ng-content>
+    </div>
+    <div class="card-actions" *ngIf="hasActionSlot">
+        <ng-content select="[slot=action]"></ng-content>
+    </div>
+</div>

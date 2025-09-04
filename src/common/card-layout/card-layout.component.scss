@@ -1,0 +1,359 @@
+.card {
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+
+    // Default variant - cool gray gradient
+    &.card--default {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        box-shadow:
+            0 1px 3px rgba(71, 85, 105, 0.2),
+            0 1px 2px rgba(71, 85, 105, 0.1);
+        border: 1px solid rgba(71, 85, 105, 0.2);
+
+        &:hover {
+            box-shadow:
+                0 4px 6px -1px rgba(71, 85, 105, 0.3),
+                0 2px 4px -1px rgba(71, 85, 105, 0.15);
+        }
+    }
+
+    // Elevated variant - cool blue gradient
+    &.card--elevated {
+        background: linear-gradient(135deg, #f0f9ff 0%, #dbeafe 100%);
+        box-shadow:
+            0 10px 15px -3px rgba(59, 130, 246, 0.2),
+            0 4px 6px -2px rgba(59, 130, 246, 0.15);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+
+        &:hover {
+            box-shadow:
+                0 20px 25px -5px rgba(59, 130, 246, 0.3),
+                0 10px 10px -5px rgba(59, 130, 246, 0.2);
+        }
+    }
+
+    // Outlined variant - teal gradient background
+    &.card--outlined {
+        background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+        box-shadow: none;
+        border: 2px solid rgba(20, 184, 166, 0.3);
+
+        &:hover {
+            border-color: rgba(20, 184, 166, 0.5);
+            box-shadow: 0 1px 3px rgba(20, 184, 166, 0.2);
+        }
+    }
+
+    .card-header {
+        padding: 1.5rem 1.5rem 0 1.5rem;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+
+        .header-content {
+            flex: 1;
+
+            .card-title {
+                margin: 0 0 0.5rem 0;
+                font-size: 1.5rem;
+                font-weight: 600;
+                color: #1f2937;
+                line-height: 1.25;
+            }
+
+            .card-subtitle {
+                margin: 0;
+                font-size: 0.875rem;
+                color: #6b7280;
+                line-height: 1.4;
+            }
+        }
+
+        .header-actions {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    }
+
+    .card-content {
+        padding: 1.5rem;
+    }
+
+    .card-actions {
+        padding: 0 1.5rem 1.5rem 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        margin-top: 1.5rem;
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        justify-content: flex-end;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    // When no header is present, adjust content padding
+    &:not(:has(.card-header)) .card-content {
+        padding: 1.5rem;
+    }
+
+    // When no actions are present, remove bottom margin from content
+    &:not(:has(.card-actions)) .card-content {
+        padding-bottom: 1.5rem;
+    }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+    .card {
+        margin-bottom: 1rem;
+        border-radius: 8px;
+
+        .card-header {
+            padding: 1rem 1rem 0 1rem;
+            margin-bottom: 1rem;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.75rem;
+
+            .header-content {
+                .card-title {
+                    font-size: 1.25rem;
+                }
+
+                .card-subtitle {
+                    font-size: 0.8rem;
+                }
+            }
+
+            .header-actions {
+                justify-content: flex-end;
+            }
+        }
+
+        .card-content {
+            padding: 1rem;
+        }
+
+        .card-actions {
+            padding: 0 1rem 1rem 1rem;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0.5rem;
+
+            > * {
+                width: 100%;
+            }
+        }
+
+        &:not(:has(.card-header)) .card-content {
+            padding: 1rem;
+        }
+
+        &:not(:has(.card-actions)) .card-content {
+            padding-bottom: 1rem;
+        }
+    }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+    .card {
+        // Default variant dark mode - dark slate gradient
+        &.card--default {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-color: rgba(71, 85, 105, 0.3);
+            box-shadow:
+                0 1px 3px rgba(71, 85, 105, 0.2),
+                0 1px 2px rgba(71, 85, 105, 0.1);
+
+            &:hover {
+                box-shadow:
+                    0 4px 6px -1px rgba(71, 85, 105, 0.3),
+                    0 2px 4px -1px rgba(71, 85, 105, 0.2);
+            }
+        }
+
+        // Elevated variant dark mode - dark blue gradient
+        &.card--elevated {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow:
+                0 10px 15px -3px rgba(59, 130, 246, 0.3),
+                0 4px 6px -2px rgba(59, 130, 246, 0.2);
+
+            &:hover {
+                box-shadow:
+                    0 20px 25px -5px rgba(59, 130, 246, 0.4),
+                    0 10px 10px -5px rgba(59, 130, 246, 0.25);
+            }
+        }
+
+        // Outlined variant dark mode - dark teal gradient
+        &.card--outlined {
+            background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+            border-color: rgba(20, 184, 166, 0.4);
+
+            &:hover {
+                border-color: rgba(20, 184, 166, 0.6);
+                box-shadow: 0 1px 3px rgba(20, 184, 166, 0.3);
+            }
+        }
+
+        .card-header {
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+
+            .header-content {
+                .card-title {
+                    color: #f9fafb;
+                }
+
+                .card-subtitle {
+                    color: #d1d5db;
+                }
+            }
+        }
+
+        .card-actions {
+            border-top-color: rgba(255, 255, 255, 0.1);
+        }
+    }
+}
+
+// Global button styling for slotted content
+::ng-deep {
+    app-card-layout {
+        // Header action buttons
+        [slot='header-action'] {
+            background: none;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            min-height: 36px;
+            transition: all 0.2s ease;
+
+            &:hover {
+                background: #f1f5f9;
+                border-color: #94a3b8;
+            }
+        }
+
+        // Action buttons
+        [slot='action'] {
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: #3b82f6;
+            color: white;
+
+            &:hover {
+                background: #2563eb;
+            }
+
+            // Secondary button styling (can be applied with class)
+            &.secondary {
+                background: #6b7280;
+
+                &:hover {
+                    background: #4b5563;
+                }
+            }
+        }
+
+        // Content styling
+        .card-content {
+            p {
+                margin: 0.5rem 0;
+                line-height: 1.6;
+
+                strong {
+                    font-weight: 600;
+                    color: #374151;
+                }
+            }
+
+            // Data display styling
+            .data-item,
+            .metric {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px;
+                background: #f8fafc;
+                border-radius: 8px;
+                border: 1px solid #e2e8f0;
+                margin-bottom: 12px;
+
+                .label {
+                    font-weight: 500;
+                    color: #475569;
+                }
+
+                .value {
+                    font-weight: 600;
+                    color: #1e293b;
+                    font-size: 18px;
+                }
+            }
+
+            .data-grid {
+                display: grid;
+                gap: 12px;
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+// Dark mode for global styles
+@media (prefers-color-scheme: dark) {
+    ::ng-deep app-card-layout {
+        [slot='header-action'] {
+            border-color: #4b5563;
+            color: #d1d5db;
+
+            &:hover {
+                background: #374151;
+                border-color: #6b7280;
+            }
+        }
+
+        .card-content {
+            p strong {
+                color: #f3f4f6;
+            }
+
+            .data-item,
+            .metric {
+                background: #374151;
+                border-color: #4b5563;
+
+                .label {
+                    color: #d1d5db;
+                }
+
+                .value {
+                    color: #f9fafb;
+                }
+            }
+        }
+    }
+}
