@@ -304,6 +304,13 @@
             &.no-flex {
                 flex: none;
             }
+
+            // Disabled state
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                pointer-events: none;
+            }
         }
 
         // Content styling
